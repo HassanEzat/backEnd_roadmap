@@ -3,11 +3,6 @@
 //int? n = null; //nullble num
 //Nullable<int> n2 = null;
 
-
-
-
-
-
 //var a = new Student(1, "Ali", 3.5);
 //var b = new Student(1, "Ali", 3.5);
 //var c = new Student1(1, "Ali", 3.5);
@@ -33,7 +28,6 @@
 #endregion
 #region DAY2
 
-
 //int[] numbers = new int[1];
 
 //// أ
@@ -49,9 +43,8 @@
 //        Console.WriteLine(a + b);//O(n^2)
 
 #endregion
-#region DAY3
-
-//Book normal_book = new Book("maintlist","hassan",120, 4);
+#region DAY3Fix
+//Book normal_book = new Book("maintlist", "hassan", 120);
 //Book page_book = new Book("maintlist", "hassan", -120);//throw ArgumentOutOfRangeException
 //Book title_book = new Book("", "hassan", 120); //throw ArgumentException
 //Book Author_book = new Book("maintlist", "", 120);//throw ArgumentException
@@ -93,9 +86,12 @@ ss rank 1 5
 //Console.WriteLine(x.Author);   // true
 #endregion
 #region DAY4 
-
+//genaric 
+//colliction //List<int> nums = new List<int>(); //list,stack,queue,hashset,dictionary
+//class person <T>  //class can make member genaric
+//methods  //void print<T>(T item) { Console.WriteLine(item); }
 #endregion
-#region DAY5
+#region DAY5Fix
 //var repo = new Repository<LibraryItem>();
 //repo.Add(normal_book);
 //repo.Add(new Magazine("ss rank", 1));
@@ -185,7 +181,7 @@ void AddBook()
     string? author = Console.ReadLine();
     Console.Write("Enter number of pages: ");
     int pages = int.TryParse(Console.ReadLine(), out int parsedPages) ? parsedPages : 0;
-    var book = new Book(title, author, pages, Repository<LibraryItem>.IdCounter);
+    var book = new Book(title, author, pages);
     RepoLibraryItems.Add(book);
 }
 void AddMagazine()
@@ -194,7 +190,7 @@ void AddMagazine()
     string? title = Console.ReadLine();
     Console.Write("Enter issue number: ");
     int issue = int.TryParse(Console.ReadLine(), out int parsedIssue) ? parsedIssue : 0;
-    var magazine = new Magazine(title,issue, Repository<LibraryItem>.IdCounter);
+    var magazine = new Magazine(title,issue);
     RepoLibraryItems.Add(magazine);
 }
 void listAllItems(IRepository<LibraryItem> repo)

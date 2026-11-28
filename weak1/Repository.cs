@@ -7,9 +7,10 @@ namespace weak1;
 
 internal class Repository<T> : IRepository<T> where T : IEntity
 {
-    public static int IdCounter = 1;
+    
 
     readonly Dictionary<int, T> _keyValues = new Dictionary<int, T>();
+    private int _nextId = 1;
     public bool Delete(int id)
     {
         var item = GetById(id);
@@ -25,7 +26,18 @@ internal class Repository<T> : IRepository<T> where T : IEntity
         }
         return false;
     }
-    public void Add(T item) { _keyValues[item.Id] = item; IdCounter++; }
+    
+
+    public void Add(T item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        if (item.Id != 0)
+            throw new InvalidOperationException("Item already has an Id.");
+
+        item.Id = _nextId++;
+        _keyValues.Add(item.Id, item);
+        Console.WriteLine(item.Id);
+    }
     public IEnumerable<T> GetAll() { return _keyValues.Values; }
     public T? GetById(int id)
     {

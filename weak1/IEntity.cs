@@ -6,5 +6,5 @@ namespace weak1;
 
 internal interface IEntity
 {
-    int Id { get; }
+    int Id { get; set; }
 }

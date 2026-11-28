@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="COLILCTION/COLILCTION.csproj" />
+  <Project Path="layer3/layer3.csproj" Id="1fa4622d-7970-4cf2-a382-8564086be437" />
+  <Project Path="TaskTracker/TaskTracker.csproj" Id="33023210-57ac-45e2-b3f4-f6450fa520d0" />
+</Solution>

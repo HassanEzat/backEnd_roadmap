@@ -11,14 +11,13 @@ abstract class LibraryItem: IBorrowable , IEntity
     
     public string Title {get;  }
     public bool IsBorrowed { get; private set; }
-    public int Id { get; }
-    protected LibraryItem(string title,int id)
+    public int Id { get; set; }
+
+    protected LibraryItem(string title)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
         Title = title;
-        if (id < 0)
-            throw new ArgumentOutOfRangeException(nameof(id), "ID must be a non-negative integer.");
-        Id = id;
+        
     }
     public virtual int LoanDays => 14;
     public void Borrow()

@@ -44,15 +44,17 @@
 
 #endregion
 #region DAY3Fix
+
+//valdation
 //Book normal_book = new Book("maintlist", "hassan", 120);
 //Book page_book = new Book("maintlist", "hassan", -120);//throw ArgumentOutOfRangeException
 //Book title_book = new Book("", "hassan", 120); //throw ArgumentException
 //Book Author_book = new Book("maintlist", "", 120);//throw ArgumentException
 
+//class object
+//class human:object
+//class vase:object
 
-
-//Console.WriteLine(normal_book.IsBorrowed);//false
-//normal_book.Borrow();
 
 //Console.WriteLine(normal_book.IsBorrowed);//true
 //try
@@ -77,13 +79,7 @@
 //{
 //    Console.WriteLine(item.Describe()+" "+item.LoanDays);
 //}
-/*
- maintlist hassan 14
-ss rank 1 5
- */
-//IBorrowable x = normal_book;
-//x.Borrow();
-//Console.WriteLine(x.Author);   // true
+
 #endregion
 #region DAY4 
 //genaric 
@@ -109,6 +105,7 @@ ss rank 1 5
 //repo.GetAll().ToList().ForEach(item => Console.WriteLine(item.Describe()));
 #endregion
 #region DAY6
+#region Ui
 string space = new string('-', 30);
 Console.WriteLine("welocme in Sakta library");
 Repository<LibraryItem> RepoLibraryItems = new Repository<LibraryItem>();
@@ -166,7 +163,9 @@ invalid:
             goto invalid;
     }
 }
- void AddItem(int i)
+#endregion
+#region Func
+void AddItem(int i)
 {
     if (i == 1)
         AddBook();
@@ -243,5 +242,5 @@ void DeleteItem(IRepository<LibraryItem> repo)
     else
         Console.WriteLine("Item not found");
 }
-
+#endregion
 #endregion

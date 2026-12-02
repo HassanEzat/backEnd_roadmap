@@ -44,15 +44,17 @@
 
 #endregion
 #region DAY3Fix
+
+//valdation
 //Book normal_book = new Book("maintlist", "hassan", 120);
 //Book page_book = new Book("maintlist", "hassan", -120);//throw ArgumentOutOfRangeException
 //Book title_book = new Book("", "hassan", 120); //throw ArgumentException
 //Book Author_book = new Book("maintlist", "", 120);//throw ArgumentException
 
+//class object
+//class human:object
+//class vase:object
 
-
-//Console.WriteLine(normal_book.IsBorrowed);//false
-//normal_book.Borrow();
 
 //Console.WriteLine(normal_book.IsBorrowed);//true
 //try
@@ -77,13 +79,7 @@
 //{
 //    Console.WriteLine(item.Describe()+" "+item.LoanDays);
 //}
-/*
- maintlist hassan 14
-ss rank 1 5
- */
-//IBorrowable x = normal_book;
-//x.Borrow();
-//Console.WriteLine(x.Author);   // true
+
 #endregion
 #region DAY4 
 //genaric 
@@ -107,141 +103,4 @@ ss rank 1 5
 
 //repo.Update(new Magazine("updated magazine", 2, 2));
 //repo.GetAll().ToList().ForEach(item => Console.WriteLine(item.Describe()));
-#endregion
-#region DAY6
-string space = new string('-', 30);
-Console.WriteLine("welocme in Sakta library");
-Repository<LibraryItem> RepoLibraryItems = new Repository<LibraryItem>();
-bool exit = true;
-while (exit)
-{
-invalid:
-    Console.WriteLine(space);
-    Console.WriteLine("1. Add a new book");
-    Console.WriteLine("2. List all items");
-    Console.WriteLine("3. Borrow an item");
-    Console.WriteLine("4. Return an item");
-    Console.WriteLine("5. Delete an item");
-    Console.WriteLine("9. clear");
-    Console.WriteLine("0. Exit");
-    Console.Write("Enter your choice: ");
-    int choice = int.TryParse(Console.ReadLine(), out int parsedChoice) ? parsedChoice : -1;
-    Console.WriteLine(space);
-    switch (choice)
-    {
-        case 1:
-        case 6:
-            Console.WriteLine(space);
-            AddItem(choice);
-            Console.WriteLine(space);
-            break;
-        case 2:
-            Console.WriteLine(space);
-            listAllItems(RepoLibraryItems);
-            Console.WriteLine(space);
-            break;
-        case 3:
-            Console.WriteLine(space);
-            BorrowItem(RepoLibraryItems);
-            Console.WriteLine(space);
-            break;
-        case 4:
-            Console.WriteLine(space);
-            ReturnItem(RepoLibraryItems);
-            Console.WriteLine(space);
-            break;
-        case 5:
-            Console.WriteLine(space);
-            DeleteItem(RepoLibraryItems);
-            Console.WriteLine(space);
-            break;
-        case 9:
-            Console.Clear();
-            break;
-        case 0:
-            exit = false;
-            break;
-        default:
-            Console.WriteLine("Invalid choice");
-            goto invalid;
-    }
-}
- void AddItem(int i)
-{
-    if (i == 1)
-        AddBook();
-    else if (i == 6)
-        AddMagazine();
-}
-void AddBook()
-{
-    Console.Write("Enter item title: ");
-    string? title = Console.ReadLine();
-    Console.Write("Enter item author: ");
-    string? author = Console.ReadLine();
-    Console.Write("Enter number of pages: ");
-    int pages = int.TryParse(Console.ReadLine(), out int parsedPages) ? parsedPages : 0;
-    var book = new Book(title, author, pages);
-    RepoLibraryItems.Add(book);
-}
-void AddMagazine()
-{
-    Console.Write("Enter item title: ");
-    string? title = Console.ReadLine();
-    Console.Write("Enter issue number: ");
-    int issue = int.TryParse(Console.ReadLine(), out int parsedIssue) ? parsedIssue : 0;
-    var magazine = new Magazine(title,issue);
-    RepoLibraryItems.Add(magazine);
-}
-void listAllItems(IRepository<LibraryItem> repo)
-{
-    foreach (var item in repo.GetAll())
-        Console.WriteLine(item.Describe());
-}
-void BorrowItem(IRepository<LibraryItem> repo) {
-    Console.WriteLine("enter item id to borrow:");
-    int id = int.TryParse(Console.ReadLine(), out int parsedId) ? parsedId : 0;
-    var item = repo.GetById(id);
-    if (item != null) {
-        try
-        {
-            item.Borrow();
-            Console.WriteLine("Item borrowed successfully.");
-        }
-        catch (InvalidOperationException e)
-        {
-            Console.WriteLine(e.Message);
-        }
-    }
-    else Console.WriteLine("Item not found");
-}
-void ReturnItem(IRepository<LibraryItem> repo)
-{
-    Console.WriteLine("enter item id to return:");
-    int id = int.TryParse(Console.ReadLine(), out int parsedId) ? parsedId : 0;
-    var item = repo.GetById(id);
-    if (item != null)
-    {
-        try
-        {
-            item.Return();
-            Console.WriteLine("Item returned successfully.");
-        }
-        catch (InvalidOperationException e)
-        {
-            Console.WriteLine(e.Message);
-        }
-    }
-    else Console.WriteLine("Item not found");
-}
-void DeleteItem(IRepository<LibraryItem> repo)
-{
-    Console.Write("Enter item id to delete:");
-    int id = int.TryParse(Console.ReadLine(), out int parsedId) ? parsedId : 0;
-    if(repo.Delete(id))
-        Console.WriteLine("Item deleted successfully.");
-    else
-        Console.WriteLine("Item not found");
-}
-
 #endregion

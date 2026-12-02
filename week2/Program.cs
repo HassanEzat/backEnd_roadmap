@@ -166,7 +166,7 @@ var groubbyrange = employees
 //        WriteLine($"Name: {employee.Name}, Salary: {employee.Salary}");
 //    }
 //}
-string salaryRange(Employee e)
+string salaryRange(Employee e) // just example for vid 
 {
     var range = Math.Abs(e.Salary / 1000000) * 1000000;
     return $"from {range} to {range + 999999}";
@@ -210,8 +210,11 @@ m1("Alice");
 //delegate void methodonedel<T>(T tr);
 
 // func,action,predicate
-
+Func<int, int, int> add = (x, y) => x + y; //func delegate
+Action<string> print = (message) => Console.WriteLine(message); //action delegate
+Predicate<Employee> isAdult = (e) => e.Age >= 18; //predicate delegate
 
 #endregion
+public delegate void WatchVid(string vidTitle); //delegate
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

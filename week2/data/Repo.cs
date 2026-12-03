@@ -4,30 +4,48 @@ using System.Text;
 
 namespace week2.data;
 
-//internal class Repo<T> : IRepo<T>
-//{
-//    public void Add(T item)
-//    {
-        
-//    }
+internal class Repo<T> : IRepo<T> where T : IEnitiy
+{
+    int nextId = 1;
+    readonly Dictionary<int, T> _data = new Dictionary<int, T>();
+    public void Add(T item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        if (item.Id != 0)
+            throw new InvalidOperationException("Item already has an Id.");
 
-//    public bool Delete(int id)
-//    {
-       
-//    }
+        item.Id = nextId++;
+        _data.Add(item.Id, item);
+    }
 
-//    public IEnumerable<T> GetAll()
-//    {
-        
-//    }
+    public bool Delete(int id)
+    {
+        return _data.Remove(id);
+    }
 
-//    public T? GetById(int id)
-//    {
-        
-//    }
+    public IEnumerable<T> GetAll()
+    {
+        return _data.Values;
+    }
 
-//    public bool Update(T item)
-//    {
+    public T? GetById(int id)
+    {
+        if (_data.TryGetValue(id, out T? item))
+        {
+            return item;
+        }
+        return default;
+    }
+
+    public bool Update(T item)
+    {
         
-//    }
-//}
+        if (_data.ContainsKey(item.Id))
+        {
+            _data[item.Id] = item;
+            return true;
+        }
+        return false;
+    }
+
+}

@@ -117,14 +117,8 @@ Predicate<Employee> isAdult = (e) => e.Age >= 18; //predicate delegate
 
 #endregion
 #region project
-try { new Book("", "Martin", 400, 5, DateTime.Now); }
-catch (ArgumentException e) { Console.WriteLine(e.Message); }
 
-try { new Book("Clean Code", "Martin", 0, 5, DateTime.Now); }
-catch (ArgumentException e) { Console.WriteLine(e.Message); }
 
-try { new Book("Clean Code", "Martin", 400, -1, DateTime.Now); }
-catch (ArgumentException e) { Console.WriteLine(e.Message); }
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

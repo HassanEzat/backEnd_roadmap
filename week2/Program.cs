@@ -1,7 +1,9 @@
 ﻿using System.Net;
 
 using week2;
+using week2.data;
 using week2.models;
+using week2.service;
 
 using static System.Console;
 
@@ -118,7 +120,37 @@ Predicate<Employee> isAdult = (e) => e.Age >= 18; //predicate delegate
 #endregion
 #region project
 
+var repo = new Repo<LibraryItem>();
+var items = new LibraryItem[]
+{
+    new Book("Clean Code", "Robert Martin", 464, 5, new DateTime(2008, 8, 1)),
+    new Book("Clean Architecture", "Robert Martin", 432, 0, new DateTime(2017, 9, 12)),
+    new Book("Refactoring", "Martin Fowler", 448, 3, new DateTime(1999, 7, 8)),
+    new Book("The Pragmatic Programmer", "Andrew Hunt", 352, 2, new DateTime(1999, 10, 20)),
+    new Book("Design Patterns", "Erich Gamma", 395, 4, new DateTime(1994, 10, 21)),
+    new Book("Code Complete", "Steve McConnell", 960, 1, new DateTime(2004, 6, 9)),
+    new Book("Domain-Driven Design", "Eric Evans", 560, 0, new DateTime(2003, 8, 30)),
+    new Book("C# in Depth", "Jon Skeet", 528, 6, new DateTime(2019, 3, 23)),
+    new Book("CLR via C#", "Jeffrey Richter", 896, 2, new DateTime(2012, 11, 15)),
+    new Book("Effective C#", "Bill Wagner", 320, 3, new DateTime(2016, 12, 5)),
+    new Book("Intro to Algorithms", "Thomas Cormen", 1312, 1, new DateTime(2009, 7, 31)),
+    new Book("Grokking Algorithms", "Aditya Bhargava", 256, 7, new DateTime(2016, 5, 12)),
+    new Book("Tiny Book", "Ali Hassan", 90, 4, new DateTime(2021, 1, 10)),
+    new Magazine("Wired", "Conde Nast", 80, 3, new DateTime(2024, 3, 1), 12),
+    new Magazine("Wired", "Conde Nast", 84, 2, new DateTime(2024, 4, 1), 13),
+    new Magazine("National Geographic", "NG Society", 120, 0, new DateTime(2024, 5, 1), 5),
+    new Magazine("MIT Tech Review", "MIT", 96, 4, new DateTime(2023, 11, 1), 40),
+    new Magazine("Programming Weekly", "Dev Press", 60, 8, new DateTime(2024, 6, 1), 22),
+};
 
+foreach (var item in items)
+    repo.Add(item);
+
+var service = new LibraryService<LibraryItem>(repo);
+var results = service.SearchByTitle("C#");
+var results2 = service.GetAvailable();
+foreach (var item in results2)
+    item.PrintInfo();
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

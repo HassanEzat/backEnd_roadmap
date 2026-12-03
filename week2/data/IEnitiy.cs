@@ -4,7 +4,7 @@ using System.Text;
 
 namespace week2.data;
 
-internal class IEnitiy
+interface IEnitiy
 {
-    public int Id { get; private set; }
+    public int Id { get;  set; }
 }

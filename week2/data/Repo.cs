@@ -6,7 +6,7 @@ namespace week2.data;
 
 internal class Repo<T> : IRepo<T> where T : IEnitiy
 {
-    int nextId = 1;
+    private int nextId = 1;
     readonly Dictionary<int, T> _data = new Dictionary<int, T>();
     public void Add(T item)
     {
@@ -40,12 +40,17 @@ internal class Repo<T> : IRepo<T> where T : IEnitiy
     public bool Update(T item)
     {
         
-        if (_data.ContainsKey(item.Id))
+        if (_data.ContainsKey(item.Id)&& item != null)
         {
             _data[item.Id] = item;
             return true;
         }
         return false;
     }
-
+    public IEnumerable<T> GetByFilter(Func<T, bool> filter)
+    {
+        if (_data.Values == null || filter == null) {return Enumerable.Empty<T>();}
+        var query = _data.Values.Where(filter);
+        return query;
+    }
 }

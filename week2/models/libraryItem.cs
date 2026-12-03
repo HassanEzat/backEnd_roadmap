@@ -2,9 +2,10 @@
 using System.Collections.Generic;
 using System.Text;
 
+using week2.data;
 namespace week2.models;
 
- abstract class LibraryItem
+ abstract class LibraryItem : IEnitiy
 {
     protected LibraryItem(string title, string author, int pages, int stock, DateTime publishDate)
     {
@@ -29,5 +30,12 @@ namespace week2.models;
     public int Stock { get; private set; }
     // No future-date check on purpose: pre-orders are allowed.
     public DateTime PublishDate { get; }
-    
+
+    virtual public void PrintInfo()
+    {
+        Console.WriteLine("------------------------------------------------------------------------------------------------------------");
+        Console.WriteLine($"id: {Id} | Title: {Title} | Author: {Author} | Pages: {Pages} | Stock: {Stock} | Publish Date: {PublishDate.ToShortDateString()}");
+        Console.WriteLine("------------------------------------------------------------------------------------------------------------");
+
+    }
 }

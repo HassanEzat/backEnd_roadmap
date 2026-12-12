@@ -63,7 +63,7 @@ var groubbyrange = Empreposit.employees
 //foreach (var group in groubbyrange)
 //{
 //    WriteLine($"Count: {group.Count}");
-//    Console.WriteLine($"Salary Range: {group.key}");
+//    WriteLine($"Salary Range: {group.key}");
 //    foreach (var employee in group.employees)
 //    {
 //        WriteLine($"Name: {employee.Name}, Salary: {employee.Salary}");
@@ -78,7 +78,7 @@ string salaryRange(Employee e) // just example for vid
 bool anyMethod = Empreposit.employees.Any(e => e.Age > 50);//value is boolen
 
 bool allmethod = Empreposit.employees.All(e => e.Age >= 0);
-//Console.WriteLine(allmethod);
+//WriteLine(allmethod);
 
 #endregion
 #region DAY3
@@ -91,20 +91,20 @@ EmployeeFilter filterLAMDA = (Employee e) => e.Age > 40;//lambda expression c# 3
 //reference type in bottom of your body
 //int d = 4; ++++this err for top-level statement++++
 void dis(EmployeeFilter filter) {
-    Console.WriteLine(filter(new Employee("hassan",20,20000)));
+    WriteLine(filter(new Employee("hassan",20,20000)));
 }
 bool ex(Employee e) => e.Age < 40; //lambda expression with method syntax
 //dis(ex);// can delegate bass method as parameter
 //dis(filter);
 //multicast delegate
-Methodonedel<string> m1 = (string name) => Console.WriteLine($"hello {name} m1");//genaric delegte object                                                                         //m1("Alice");//wey 2 to run method
-m1 += (string name) => Console.WriteLine($"hello {name} m2"); //delegate multicast
-m1 += (string name) => Console.WriteLine($"hello {name} m3");
-//Console.WriteLine(m1("Alice"));
+Methodonedel<string> m1 = (string name) => WriteLine($"hello {name} m1");//genaric delegte object                                                                         //m1("Alice");//wey 2 to run method
+m1 += (string name) => WriteLine($"hello {name} m2"); //delegate multicast
+m1 += (string name) => WriteLine($"hello {name} m3");
+//WriteLine(m1("Alice"));
 //m1("Alice");
 //var invList = m1.GetInvocationList();
-//Console.WriteLine(m1.Method); // las method casted
-//Console.WriteLine(m1.Target); //parent of method target
+//WriteLine(m1.Method); // las method casted
+//WriteLine(m1.Target); //parent of method target
 //static string Methodone(string name) => $"hello {name} m1";
 //static string MethodTwo(string name) => $"hello {name} m2";
 //static string MethodThree(string name) => $"hello {name} m3";
@@ -114,7 +114,7 @@ m1 += (string name) => Console.WriteLine($"hello {name} m3");
 
 // func,action,predicate
 Func<int, int, int> add = (x, y) => x + y; //func delegate
-Action<string> print = (message) => Console.WriteLine(message); //action delegate
+Action<string> print = (message) => WriteLine(message); //action delegate
 Predicate<Employee> isAdult = (e) => e.Age >= 18; //predicate delegate
 
 #endregion
@@ -147,10 +147,55 @@ foreach (var item in items)
     repo.Add(item);
 
 var service = new LibraryService<LibraryItem>(repo);
-var results = service.SearchByTitle("C#");
-var results2 = service.GetAvailable();
-foreach (var item in results2)
-    item.PrintInfo();
+
+
+//service test
+void Check(string name, bool condition, string res) =>
+    WriteLine($"{(condition ? "PASS" : "FAIL")}: {name}  {res}");
+
+//// ---------- الخطوة 4 الأولى ----------
+//Check("SearchByTitle wired = 2", service.SearchByTitle("wired").Count() == 2 , service.SearchByTitle("wired").Count().ToString());
+//Check("SearchByTitle WIRED = 2", service.SearchByTitle("WIRED").Count() == 2 , service.SearchByTitle("WIRED").Count().ToString());
+//Check("SearchByTitle c# = 3", service.SearchByTitle("c#").Count() == 3 , service.SearchByTitle("c#").Count().ToString());
+//Check("SearchByTitle zzz = 0", !service.SearchByTitle("zzz").Any(), "0");
+//Check("GetAvailable = 15", service.GetAvailable().Count() == 15, service.GetAvailable().Count().ToString());
+
+//// ---------- GetSortedByTitle ----------
+//var sorted = service.GetSortedByTitle().ToList();
+//Check("Sorted: 18 items", sorted.Count == 18 , sorted.Count.ToString());
+//Check("Sorted: last is Wired", sorted[^1].Title == "Wired", sorted[^1].Title);
+//Check("Sorted: last is Issue 13", sorted[^1] is Magazine { Issue: 13 }, "Issue 13");
+//Check("Sorted: before last is Issue 12", sorted[^2] is Magazine { Issue: 12 }, "Issue 12");
+
+//// ---------- CountByType (لو بترجّع Dictionary<string,int>) ----------
+//var byType = service.CountByType();
+//Check("CountByType: Book = 13", byType["Book"] == 13, byType["Book"].ToString());
+//Check("CountByType: Magazine = 5", byType["Magazine"] == 5, byType["Magazine"].ToString());
+//Check("CountByType: 2 types only", byType.Count == 2, byType.Count.ToString());
+//Check("CountByType: sum = 18", byType.Values.Sum() == 18, byType.Values.Sum().ToString());
+
+//// ---------- GetStats (غيّر أسماء الـ properties لو مختلفة عندك) ----------
+//var stats = service.GetStats();
+//Check("Stats: count = 18", stats.count == 18, stats.count.ToString());
+//Check("Stats: totalStock = 55", stats.totalStock == 55, stats.totalStock.ToString());
+//Check("Stats: Avpagesbook ~ 539.46", Math.Abs(stats.Average - 539.46) < 0.01, stats.Average.ToString("F2"));
+//Check("Stats: maxpages = 1312", stats.maxpages == 1312, stats.maxpages.ToString());
+
+//// ---------- Any / All ----------
+//Check("HasOutOfStock = true", service.HasOutOfStock(), service.HasOutOfStock().ToString());
+//Check("AreAllInStock = false", !service.AreAllInStock(), service.AreAllInStock().ToString());
+//Console.WriteLine(service.Search(i => i.Stock < 3).Count());
+//Console.WriteLine(service.Search(i => i.Pages > 500).Count()); 
+var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"[LOG] {msg}"));
+//var stockAv = service2.Search(i => i.Stock < 3).ToList();
+//foreach (var item in stockAv)
+//{
+//    item.PrintInfo();
+//}
+var outOfStockCount = service2.GetItemsMatching(i => i.Stock == 0).Count;   // المتوقع 3
+var magazineCount = service2.GetItemsMatching(i => i is Magazine).Count;  // المتوقع 5
+Console.WriteLine(outOfStockCount);
+Console.WriteLine(magazineCount);
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

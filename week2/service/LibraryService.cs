@@ -12,6 +12,9 @@ class LibraryService<T>
 {
     private readonly IRepo<LibraryItem> _repo;
     private readonly Action<string>? _log;
+    public event EventHandler<ItemEventArgs>? ItemBorrowed;
+    public event EventHandler<ItemEventArgs>? ItemReturned;
+
     public LibraryService(IRepo<LibraryItem> repo)
     {
         ArgumentNullException.ThrowIfNull(repo, nameof(repo));
@@ -65,4 +68,20 @@ class LibraryService<T>
     }
     public bool HasOutOfStock() => _repo.GetAll().Any(i => i.Stock == 0);
     public bool AreAllInStock() => _repo.GetAll().All(i => i.Stock > 0);
+
+   public void Borrow(int id) {
+    var item = _repo.GetById(id);
+        if (item == null)
+            throw new InvalidOperationException($"Item with id {id} not found.");
+        item.Borrow();
+        ItemBorrowed?.Invoke(this, new ItemEventArgs(item));
+    }
+    public void Return(int id)
+    {
+        var item = _repo.GetById(id);
+        if (item == null)
+            throw new InvalidOperationException($"Item with id {id} not found.");
+        item.Return();
+        ItemReturned?.Invoke(this, new ItemEventArgs(item));
+    }
 }

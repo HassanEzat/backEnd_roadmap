@@ -192,10 +192,17 @@ var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"
 //{
 //    item.PrintInfo();
 //}
-var outOfStockCount = service2.GetItemsMatching(i => i.Stock == 0).Count;   // المتوقع 3
-var magazineCount = service2.GetItemsMatching(i => i is Magazine).Count;  // المتوقع 5
-Console.WriteLine(outOfStockCount);
-Console.WriteLine(magazineCount);
+//var outOfStockCount = service2.GetItemsMatching(i => i.Stock == 0).Count;   // المتوقع 3
+//var magazineCount = service2.GetItemsMatching(i => i is Magazine).Count;  // المتوقع 5
+//Console.WriteLine(outOfStockCount);
+//Console.WriteLine(magazineCount);
+//var args2 = new ItemEventArgs(items[0]);
+//Console.WriteLine(args2 .Item.Title);
+var s = new LibraryService<LibraryItem>(repo);
+s.ItemReturned += (sender, e) => Console.WriteLine($"Returned: {e.Item.Title}");
+
+s.Borrow(1);
+s.Return(1);    // المتوقع: Returned: Clean Code
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

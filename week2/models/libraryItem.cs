@@ -38,4 +38,14 @@ namespace week2.models;
         Console.WriteLine("------------------------------------------------------------------------------------------------------------");
 
     }
+    public void Borrow()
+    {
+        if (Stock <= 0)
+            throw new InvalidOperationException("Item is out of stock.");
+        Stock--;
+    }
+    public void Return()
+    { 
+        Stock++;
+    }
 }

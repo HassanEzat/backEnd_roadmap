@@ -142,16 +142,13 @@ var items = new LibraryItem[]
     new Magazine("MIT Tech Review", "MIT", 96, 4, new DateTime(2023, 11, 1), 40),
     new Magazine("Programming Weekly", "Dev Press", 60, 8, new DateTime(2024, 6, 1), 22),
 };
-
 foreach (var item in items)
     repo.Add(item);
-
+#region test
 var service = new LibraryService<LibraryItem>(repo);
-
-
 //service test
-void Check(string name, bool condition, string res) =>
-    WriteLine($"{(condition ? "PASS" : "FAIL")}: {name}  {res}");
+//void Check(string name, bool condition, string res) =>
+//    WriteLine($"{(condition ? "PASS" : "FAIL")}: {name}  {res}");
 
 //// ---------- الخطوة 4 الأولى ----------
 //Check("SearchByTitle wired = 2", service.SearchByTitle("wired").Count() == 2 , service.SearchByTitle("wired").Count().ToString());
@@ -186,7 +183,7 @@ void Check(string name, bool condition, string res) =>
 //Check("AreAllInStock = false", !service.AreAllInStock(), service.AreAllInStock().ToString());
 //Console.WriteLine(service.Search(i => i.Stock < 3).Count());
 //Console.WriteLine(service.Search(i => i.Pages > 500).Count()); 
-var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"[LOG] {msg}"));
+//var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"[LOG] {msg}"));
 //var stockAv = service2.Search(i => i.Stock < 3).ToList();
 //foreach (var item in stockAv)
 //{
@@ -198,16 +195,53 @@ var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"
 //Console.WriteLine(magazineCount);
 //var args2 = new ItemEventArgs(items[0]);
 //Console.WriteLine(args2 .Item.Title);
-var q = repo.GetByFilter(i => i.Stock > 2);    // دلوقتي 10
+// q بيتنفذ كل مرة، لأن ...
+//var q = repo.GetByFilter(i => i.Stock > 2);    // دلوقتي 10
 
-repo.Add(new Book("New 1", "A", 100, 10, DateTime.Now));
-Console.WriteLine(q.Count());                  //10
+//repo.Add(new Book("New 1", "A", 100, 10, DateTime.Now));
+//Console.WriteLine(q.Count());                  //11
 
-var snapshot = repo.GetByFilter(i => i.Stock > 2).ToList();
+//var snapshot = repo.GetByFilter(i => i.Stock > 2).ToList();
 
-repo.Add(new Book("New 2", "A", 100, 10, DateTime.Now));
-Console.WriteLine(snapshot.Count);             // 10
-Console.WriteLine(q.Count());                  // 11
+//repo.Add(new Book("New 2", "A", 100, 10, DateTime.Now));
+//Console.WriteLine(snapshot.Count);             // 11
+//Console.WriteLine(q.Count());                  // 12
+#endregion
+
+#region menu
+Console.WriteLine("Library Menu:");
+Console.WriteLine("   1. Search By Title");
+Console.WriteLine("   2. Reports");
+Console.WriteLine("   0. Exit");
+while (true) {
+    
+    Console.Write("Enter your choice: ");
+    int choise = Convert.ToInt32(Console.ReadLine());
+    
+    switch (choise)
+    {
+        case 1:
+            Console.Write( "Enter title to search: ");
+            string title = Console.ReadLine() ?? "";
+            var books = service.SearchByTitle(title);
+            foreach (var item in books) item.PrintInfo();
+            break;
+            case 2:
+            var stats = service.GetStats();
+            var count = service.CountByType();
+            foreach (var item in count)Console.WriteLine($"Type: {item.Key}, Count: {item.Value}");
+            Console.WriteLine($"state of library \n  count: {stats.count}\n  total stock: {stats.totalStock}\n  Average pages: {stats.Average:0.00}\n  MaxPages: {stats.maxpages}");
+            break;
+        case 0:
+            Environment.Exit(0);
+            break;
+        default:
+            Console.WriteLine("Invalid choice.");
+            continue;
+    }
+}
+#endregion
+
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

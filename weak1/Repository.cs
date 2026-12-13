@@ -36,7 +36,7 @@ internal class Repository<T> : IRepository<T> where T : IEntity
 
         item.Id = _nextId++;
         _keyValues.Add(item.Id, item);
-        Console.WriteLine(item.Id);
+        //Console.WriteLine(item.Id);
     }
     public IEnumerable<T> GetAll() { return _keyValues.Values; }
     public T? GetById(int id)

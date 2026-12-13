@@ -199,10 +199,10 @@ var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"
 //var args2 = new ItemEventArgs(items[0]);
 //Console.WriteLine(args2 .Item.Title);
 var s = new LibraryService<LibraryItem>(repo);
-s.ItemReturned += (sender, e) => Console.WriteLine($"Returned: {e.Item.Title}");
+var logger = new ActivityLogger(s);
 
 s.Borrow(1);
-s.Return(1);    // المتوقع: Returned: Clean Code
+s.Return(1);
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

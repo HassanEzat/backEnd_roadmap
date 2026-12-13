@@ -198,11 +198,16 @@ var service2 = new LibraryService<LibraryItem>(repo, msg => Console.WriteLine($"
 //Console.WriteLine(magazineCount);
 //var args2 = new ItemEventArgs(items[0]);
 //Console.WriteLine(args2 .Item.Title);
-var s = new LibraryService<LibraryItem>(repo);
-var logger = new ActivityLogger(s);
+var q = repo.GetByFilter(i => i.Stock > 2);    // دلوقتي 10
 
-s.Borrow(1);
-s.Return(1);
+repo.Add(new Book("New 1", "A", 100, 10, DateTime.Now));
+Console.WriteLine(q.Count());                  //10
+
+var snapshot = repo.GetByFilter(i => i.Stock > 2).ToList();
+
+repo.Add(new Book("New 2", "A", 100, 10, DateTime.Now));
+Console.WriteLine(snapshot.Count);             // 10
+Console.WriteLine(q.Count());                  // 11
 #endregion
 delegate void Methodonedel<T>(T tr); //genaric delegate
 delegate bool EmployeeFilter(Employee e);

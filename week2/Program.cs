@@ -11,8 +11,8 @@ using static System.Console;
 #region DAY1
 // LINQ Query where and select
 var selectfromQuery = from e in Empreposit.employees
-             where e.Age > 40 && e.Salary > 100000
-             select e;
+                      where e.Age > 40 && e.Salary > 100000
+                      select e;
 
 var selectfromMethod = Empreposit.employees.Where(e => e.Age > 40 && e.Salary > 100000)
                        .Select(e => e);
@@ -21,24 +21,24 @@ var selectfromMethod = Empreposit.employees.Where(e => e.Age > 40 && e.Salary > 
 //order by and orderby descending
 //Thenby and Thenby descending
 var ordebyQuery = from e in Empreposit.employees
-             orderby e.Age descending, e.Salary
+                  orderby e.Age descending, e.Salary
                   select e;
-var orderbymethod  = Empreposit.employees.OrderBy(e => e.Age).ThenByDescending(e=>e.Name);
+var orderbymethod = Empreposit.employees.OrderBy(e => e.Age).ThenByDescending(e => e.Name);
 
 //group by
 var groupbyQuery = from e in Empreposit.employees
-                   group e by new {e.Age,e.Name};
+                   group e by new { e.Age, e.Name };
 var groupbyQuery2 = from e in Empreposit.employees
-                   group e by new { e.Age, e.Name } into g
-                   select new {g.Key, Employees = g ,count = g.Count()};
+                    group e by new { e.Age, e.Name } into g
+                    select new { g.Key, Employees = g, count = g.Count() };
 var groupbymethod = Empreposit.employees
-    .GroupBy(e => new { e.Age , e.Name});
+    .GroupBy(e => new { e.Age, e.Name });
 var groupbymethod2 = Empreposit.employees
     .GroupBy(e => new { e.Age, e.Name })
     .Select(g => new { g.Key, Employees = g, Count = g.Count() });
 var groupbymethod3 = Empreposit.employees
-    .GroupBy(e => e.Age,(key,g) => new 
-    { key = key , Employees = g, Count = g.Count() });
+    .GroupBy(e => e.Age, (key, g) => new
+    { key = key, Employees = g, Count = g.Count() });
 
 //foreach (var group in groupbyQuery)
 //{
@@ -55,7 +55,7 @@ var groubbyrange = Empreposit.employees
     .GroupBy(e => salaryRange(e),
     (key, g) => new
     {
-        key = key ,
+        key = key,
         employees = g,
         Count = g.Count()
     });
@@ -82,7 +82,8 @@ bool allmethod = Empreposit.employees.All(e => e.Age >= 0);
 
 #endregion
 #region DAY3
-bool filter(Employee e) {return e.Age > 40;}; //method syntax  base method
+bool filter(Employee e) { return e.Age > 40; }
+; //method syntax  base method
 EmployeeFilter filterAnonymous = delegate (Employee e) { return e.Age > 40; };//anonymous expression c# 2 2005
 EmployeeFilter filterLAMDA = (Employee e) => e.Age > 40;//lambda expression c# 3 2008
 
@@ -90,8 +91,9 @@ EmployeeFilter filterLAMDA = (Employee e) => e.Age > 40;//lambda expression c# 3
 //delegate bool EmployeeFilter(Employee e);
 //reference type in bottom of your body
 //int d = 4; ++++this err for top-level statement++++
-void dis(EmployeeFilter filter) {
-    WriteLine(filter(new Employee("hassan",20,20000)));
+void dis(EmployeeFilter filter)
+{
+    WriteLine(filter(new Employee("hassan", 20, 20000)));
 }
 bool ex(Employee e) => e.Age < 40; //lambda expression with method syntax
 //dis(ex);// can delegate bass method as parameter
@@ -123,7 +125,7 @@ Predicate<Employee> isAdult = (e) => e.Age >= 18; //predicate delegate
 var repo = new Repo<LibraryItem>();
 var items = new LibraryItem[]
 {
-    new Book("Clean Code", "Robert Martin", 464, 5, new DateTime(2008, 8, 1)),
+    new Book("Clean Code", "Robert Martin", 464, 0, new DateTime(2008, 8, 1)),
     new Book("Clean Architecture", "Robert Martin", 432, 0, new DateTime(2017, 9, 12)),
     new Book("Refactoring", "Martin Fowler", 448, 3, new DateTime(1999, 7, 8)),
     new Book("The Pragmatic Programmer", "Andrew Hunt", 352, 2, new DateTime(1999, 10, 20)),
@@ -212,25 +214,59 @@ var service = new LibraryService<LibraryItem>(repo);
 Console.WriteLine("Library Menu:");
 Console.WriteLine("   1. Search By Title");
 Console.WriteLine("   2. Reports");
+Console.WriteLine("   3. Borrow Item");
 Console.WriteLine("   0. Exit");
-while (true) {
-    
+while (true)
+{
+
     Console.Write("Enter your choice: ");
     int choise = Convert.ToInt32(Console.ReadLine());
-    
+
     switch (choise)
     {
         case 1:
-            Console.Write( "Enter title to search: ");
+            Console.Write("Enter title to search: ");
             string title = Console.ReadLine() ?? "";
             var books = service.SearchByTitle(title);
             foreach (var item in books) item.PrintInfo();
             break;
-            case 2:
+        case 2:
             var stats = service.GetStats();
             var count = service.CountByType();
-            foreach (var item in count)Console.WriteLine($"Type: {item.Key}, Count: {item.Value}");
+            foreach (var item in count) Console.WriteLine($"Type: {item.Key}, Count: {item.Value}");
             Console.WriteLine($"state of library \n  count: {stats.count}\n  total stock: {stats.totalStock}\n  Average pages: {stats.Average:0.00}\n  MaxPages: {stats.maxpages}");
+            break;
+        case 3:
+            Console.Write("Enter item id to borrow: ");
+            try
+            {
+                int id = Convert.ToInt32(Console.ReadLine());
+                service.Borrow(id);
+                Console.WriteLine($"Item with id {id} borrowed successfully.");
+            }
+            catch (Exception e)
+            {
+
+                Console.WriteLine($"{e.GetType().Name}: {e.Message}");
+                continue;
+            }
+
+            break;
+        case 4:
+
+            Console.Write("Enter item id to return: ");
+            try
+            {
+                int returnId = Convert.ToInt32(Console.ReadLine());
+                service.Return(returnId);
+                Console.WriteLine($"Item with id {returnId} returned successfully.");
+            }
+            catch (Exception e)
+            {
+
+                Console.WriteLine($"{e.GetType().Name}: {e.Message}");
+                continue;
+            }
             break;
         case 0:
             Environment.Exit(0);

@@ -20,6 +20,7 @@ namespace week2.models;
         Author = author;
         Pages = pages;
         Stock = stock;
+        TotalCopies = stock;
         PublishDate = publishDate;
     }
 
@@ -28,6 +29,7 @@ namespace week2.models;
     public string Author { get; }
     public int Pages { get; }
     public int Stock { get; private set; }
+    public int TotalCopies { get; private set; }
     // No future-date check on purpose: pre-orders are allowed.
     public DateTime PublishDate { get; }
 
@@ -45,7 +47,10 @@ namespace week2.models;
         Stock--;
     }
     public void Return()
-    { 
+    {
+        if(Stock >= TotalCopies)
+            throw new InvalidOperationException("Cannot return more items than total copies.");
+
         Stock++;
     }
 }
